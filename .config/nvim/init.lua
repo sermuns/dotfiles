@@ -157,6 +157,7 @@ vim.lsp.enable {
 	'r_language_server',
 	'air',
 	'roslyn_ls',
+	'texlab',
 }
 
 require('gitlinker').setup {}
