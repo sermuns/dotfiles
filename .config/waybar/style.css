@@ -1,8 +1,8 @@
 window {
 	background: none;
 	font-weight: 600;
-	font-family: "MonaspiceKr NFM";
-	font-size: 11px;
+	font-family: "Agave Nerd Font";
+	font-size: 13px;
 	color: #99d1db;
 }
 
@@ -54,9 +54,11 @@ window {
 #battery {
 	color: #99d1db;
 }
+
 #battery.charging {
 	color: #a6d189;
 }
+
 #battery.warning:not(.charging) {
 	color: #e78284;
 }
