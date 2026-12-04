@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+workspace=$(pwd -P)
+home=${HOME:?}
+
+if [[ $workspace != "$home"/* ]]; then
+	echo "ob: cd into a project directory under \$HOME" >&2
+	exit 1
+fi
+
+exec bwrap \
+	--ro-bind /usr /usr \
+	--ro-bind-try /bin /bin \
+	--ro-bind-try /sbin /sbin \
+	--ro-bind-try /lib /lib \
+	--ro-bind-try /lib64 /lib64 \
+	--ro-bind /etc /etc \
+	--ro-bind-try /run/systemd/resolve /run/systemd/resolve \
+	--proc /proc \
+	--dev /dev \
+	--tmpfs /dev/shm \
+	--tmpfs /tmp \
+	--bind "$workspace" "$workspace" \
+	--bind-try "$home/.config/opencode" "$home/.config/opencode" \
+	--bind-try "$home/.local/share/opencode" "$home/.local/share/opencode" \
+	--bind-try "$home/.local/state/opencode" "$home/.local/state/opencode" \
+	--bind-try "$home/.cache/opencode" "$home/.cache/opencode" \
+	--ro-bind-try "$home/.cargo" "$home/.cargo" \
+	--unshare-pid \
+	--new-session \
+	--die-with-parent \
+	--chdir "$workspace" \
+	--clearenv \
+	--setenv HOME "$home" \
+	--setenv PATH "$home/.cargo/bin:/usr/local/bin:/usr/bin:/bin" \
+	--setenv TMPDIR /tmp \
+	--setenv TERM "${TERM:-xterm-256color}" \
+	--setenv LANG "${LANG:-C.UTF-8}" \
+	--setenv SHELL "${SHELL:-/bin/bash}" \
+	/usr/bin/opencode --standalone
