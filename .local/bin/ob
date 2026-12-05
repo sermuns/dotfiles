@@ -3,12 +3,15 @@
 set -euo pipefail
 
 workspace=$(pwd -P)
-home=${HOME:?}
+home=${HOME%/}
 
-if [[ $workspace != "$home"/* ]]; then
-	echo "ob: cd into a project directory under \$HOME" >&2
+case $workspace in
+"$home" | "$home"/* | /tmp | /tmp/*) ;;
+*)
+	echo "refusing outside of \$HOME or /tmp" >&2
 	exit 1
-fi
+	;;
+esac
 
 exec bwrap \
 	--ro-bind /usr /usr \
@@ -17,9 +20,15 @@ exec bwrap \
 	--ro-bind-try /lib /lib \
 	--ro-bind-try /lib64 /lib64 \
 	--ro-bind /etc /etc \
+	--ro-bind /sys /sys \
 	--ro-bind-try /run/systemd/resolve /run/systemd/resolve \
 	--proc /proc \
 	--dev /dev \
+	--dev-bind-try /dev/nvidiactl /dev/nvidiactl \
+	--dev-bind-try /dev/nvidia0 /dev/nvidia0 \
+	--dev-bind-try /dev/nvidia-uvm /dev/nvidia-uvm \
+	--dev-bind-try /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools \
+	--dev-bind-try /dev/nvidia-caps /dev/nvidia-caps \
 	--tmpfs /dev/shm \
 	--tmpfs /tmp \
 	--bind "$workspace" "$workspace" \
