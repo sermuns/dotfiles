@@ -36,7 +36,8 @@ exec bwrap \
 	--bind-try "$home/.local/share/opencode" "$home/.local/share/opencode" \
 	--bind-try "$home/.local/state/opencode" "$home/.local/state/opencode" \
 	--bind-try "$home/.cache/opencode" "$home/.cache/opencode" \
-	--ro-bind-try "$home/.cargo" "$home/.cargo" \
+	--bind-try "$home/.cargo" "$home/.cargo" \
+	--ro-bind-try "$home/.rustup" "$home/.rustup" \
 	--unshare-pid \
 	--new-session \
 	--die-with-parent \
