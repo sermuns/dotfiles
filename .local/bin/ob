@@ -22,6 +22,7 @@ exec bwrap \
 	--ro-bind /etc /etc \
 	--ro-bind /sys /sys \
 	--ro-bind-try /run/systemd/resolve /run/systemd/resolve \
+	--bind-try "/run/user/$(id -u)/bus" "/run/user/$(id -u)/bus" \
 	--proc /proc \
 	--dev /dev \
 	--dev-bind-try /dev/nvidiactl /dev/nvidiactl \
@@ -37,6 +38,7 @@ exec bwrap \
 	--bind-try "$home/.local/state/opencode" "$home/.local/state/opencode" \
 	--bind-try "$home/.cache/opencode" "$home/.cache/opencode" \
 	--bind-try "$home/.cargo" "$home/.cargo" \
+	--ro-bind /dev/null "$home/.cargo/credentials.toml" \
 	--ro-bind-try "$home/.rustup" "$home/.rustup" \
 	--unshare-pid \
 	--die-with-parent \
@@ -45,6 +47,8 @@ exec bwrap \
 	--setenv HOME "$home" \
 	--setenv PATH "$home/.cargo/bin:/usr/local/bin:/usr/bin:/bin" \
 	--setenv TMPDIR /tmp \
+	--setenv XDG_RUNTIME_DIR "/run/user/$(id -u)" \
+	--setenv DBUS_SESSION_BUS_ADDRESS "unix:path=/run/user/$(id -u)/bus" \
 	--setenv TERM "${TERM:-xterm-256color}" \
 	--setenv LANG "${LANG:-C.UTF-8}" \
 	--setenv SHELL "${SHELL:-/bin/bash}" \
