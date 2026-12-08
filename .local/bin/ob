@@ -39,7 +39,6 @@ exec bwrap \
 	--bind-try "$home/.cargo" "$home/.cargo" \
 	--ro-bind-try "$home/.rustup" "$home/.rustup" \
 	--unshare-pid \
-	--new-session \
 	--die-with-parent \
 	--chdir "$workspace" \
 	--clearenv \
