@@ -142,9 +142,6 @@ binds {
     Ctrl+Alt+E {
         spawn "nautilus" "--new-window"
     }
-    Mod+M {
-        spawn "wlogout"
-    }
     Mod+B {
         spawn "foot" "bluetui"
     }
@@ -468,6 +465,10 @@ binds {
     }
     Pause {
         spawn "wayscriber" "--active"
+    }
+    Mod+M {
+	// spawn "niri" "msg" "action" "power-off-monitors"
+	power-off-monitors
     }
 }
 cursor {
