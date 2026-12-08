@@ -30,6 +30,7 @@ video/matroska=mpv.desktop
 x-scheme-handler/jetbrains=jetbrainsd.desktop
 video/webm=mpv.desktop
 x-scheme-handler/unityhub=unityhub.desktop
+x-scheme-handler/discord-424004941485572097=discord-424004941485572097.desktop
 
 [Added Associations]
 application/pdf=org.pwmt.zathura-pdf-mupdf.desktop;
