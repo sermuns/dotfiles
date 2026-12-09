@@ -13,18 +13,24 @@ case $workspace in
 	;;
 esac
 
-usb_args=()
+extra_args=()
 for arg; do
 	case $arg in
 	--usb)
-		usb_args=(
+		extra_args+=(
 			--dev-bind-try /dev/bus/usb /dev/bus/usb
 			--bind-try "/run/media/$(id -un)" "/run/media/$(id -un)"
 			--bind-try "/media/$(id -un)" "/media/$(id -un)"
 		)
 		for dev in /dev/sd?* /dev/ttyUSB* /dev/ttyACM*; do
-			[[ -e $dev ]] && usb_args+=(--dev-bind-try "$dev" "$dev")
+			[[ -e $dev ]] && extra_args+=(--dev-bind-try "$dev" "$dev")
 		done
+		;;
+	--wifi)
+		# iwd lives on the host system bus; iwctl just talks D-Bus to it
+		extra_args+=(
+			--bind-try /run/dbus/system_bus_socket /run/dbus/system_bus_socket
+		)
 		;;
 	*)
 		echo "ob: unknown argument: $arg" >&2
@@ -50,7 +56,7 @@ exec bwrap \
 	--dev-bind-try /dev/nvidia-uvm /dev/nvidia-uvm \
 	--dev-bind-try /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools \
 	--dev-bind-try /dev/nvidia-caps /dev/nvidia-caps \
-	${usb_args[@]+"${usb_args[@]}"} \
+	${extra_args[@]+"${extra_args[@]}"} \
 	--tmpfs /dev/shm \
 	--tmpfs /tmp \
 	--bind "$workspace" "$workspace" \
@@ -71,6 +77,7 @@ exec bwrap \
 	--setenv TMPDIR /tmp \
 	--setenv XDG_RUNTIME_DIR "/run/user/$(id -u)" \
 	--setenv DBUS_SESSION_BUS_ADDRESS "unix:path=/run/user/$(id -u)/bus" \
+	--setenv DBUS_SYSTEM_BUS_ADDRESS "unix:path=/run/dbus/system_bus_socket" \
 	--setenv TERM "${TERM:-xterm-256color}" \
 	--setenv LANG "${LANG:-C.UTF-8}" \
 	--setenv SHELL "${SHELL:-/bin/bash}" \
