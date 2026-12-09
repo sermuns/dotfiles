@@ -13,6 +13,26 @@ case $workspace in
 	;;
 esac
 
+usb_args=()
+for arg; do
+	case $arg in
+	--usb)
+		usb_args=(
+			--dev-bind-try /dev/bus/usb /dev/bus/usb
+			--bind-try "/run/media/$(id -un)" "/run/media/$(id -un)"
+			--bind-try "/media/$(id -un)" "/media/$(id -un)"
+		)
+		for dev in /dev/sd?* /dev/ttyUSB* /dev/ttyACM*; do
+			[[ -e $dev ]] && usb_args+=(--dev-bind-try "$dev" "$dev")
+		done
+		;;
+	*)
+		echo "ob: unknown argument: $arg" >&2
+		exit 1
+		;;
+	esac
+done
+
 exec bwrap \
 	--ro-bind /usr /usr \
 	--ro-bind-try /bin /bin \
@@ -30,6 +50,7 @@ exec bwrap \
 	--dev-bind-try /dev/nvidia-uvm /dev/nvidia-uvm \
 	--dev-bind-try /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools \
 	--dev-bind-try /dev/nvidia-caps /dev/nvidia-caps \
+	${usb_args[@]+"${usb_args[@]}"} \
 	--tmpfs /dev/shm \
 	--tmpfs /tmp \
 	--bind "$workspace" "$workspace" \
@@ -40,6 +61,7 @@ exec bwrap \
 	--bind-try "$home/.cargo" "$home/.cargo" \
 	--ro-bind /dev/null "$home/.cargo/credentials.toml" \
 	--ro-bind-try "$home/.rustup" "$home/.rustup" \
+	--ro-bind "$home/R" "$home/R" \
 	--unshare-pid \
 	--die-with-parent \
 	--chdir "$workspace" \
