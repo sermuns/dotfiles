@@ -139,7 +139,7 @@ function t() {
 	date +'%H : %M' | figlet
 }
 
-function ntfy() {
+function send-ntfy() {
 	curl -d "$1" "$NTFY"
 }
 
