@@ -16,15 +16,9 @@ esac
 extra_args=()
 for arg; do
 	case $arg in
-	--usb)
-		extra_args+=(
-			--dev-bind-try /dev/bus/usb /dev/bus/usb
-			--bind-try "/run/media/$(id -un)" "/run/media/$(id -un)"
-			--bind-try "/media/$(id -un)" "/media/$(id -un)"
-		)
-		for dev in /dev/sd?* /dev/ttyUSB* /dev/ttyACM*; do
-			[[ -e $dev ]] && extra_args+=(--dev-bind-try "$dev" "$dev")
-		done
+	--dev)
+		# full rw device access; /dev/shm /dev/pts stay private (mounted after this)
+		extra_args+=(--dev-bind /dev /dev)
 		;;
 	--wifi)
 		# iwd lives on the host system bus; iwctl just talks D-Bus to it
