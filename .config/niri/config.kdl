@@ -63,9 +63,9 @@ layout {
     }
     border {
         width 2
-        active-color "#99d1db77"
-        inactive-color "#333333"
-        urgent-color "#9b0000"
+        active-color "#9dd7"
+        inactive-color "#333"
+        urgent-color "#900"
     }
 }
 spawn-at-startup "waybar"
