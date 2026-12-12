@@ -20,6 +20,9 @@ for arg; do
 		# full rw device access; /dev/shm /dev/pts stay private (mounted after this)
 		extra_args+=(--dev-bind /dev /dev)
 		;;
+	--gpu)
+		extra_args+=(--dev-bind-try /dev/dri /dev/dri)
+		;;
 	--wifi)
 		# iwd lives on the host system bus; iwctl just talks D-Bus to it
 		extra_args+=(
@@ -55,12 +58,23 @@ exec bwrap \
 	--tmpfs /tmp \
 	--bind "$workspace" "$workspace" \
 	--bind-try "$home/.config/opencode" "$home/.config/opencode" \
+	--ro-bind-try "$home/.config/nix" "$home/.config/nix" \
+	--ro-bind-try "$home/.config/kache" "$home/.config/kache" \
+	--bind-try "$home/.cache/kache" "$home/.cache/kache" \
+	--ro-bind-try "$home/.local/lib/kache" "$home/.local/lib/kache" \
+	--ro-bind-try /nix /nix \
+	--ro-bind-try "$home/.nix-profile" "$home/.nix-profile" \
+	--bind-try "$home/.local/state/nix" "$home/.local/state/nix" \
 	--bind-try "$home/.local/share/opencode" "$home/.local/share/opencode" \
 	--bind-try "$home/.local/state/opencode" "$home/.local/state/opencode" \
 	--bind-try "$home/.cache/opencode" "$home/.cache/opencode" \
 	--bind-try "$home/.cargo" "$home/.cargo" \
+	--bind-try "$home/.rustup" "$home/.rustup" \
 	--ro-bind /dev/null "$home/.cargo/credentials.toml" \
-	--ro-bind-try "$home/.rustup" "$home/.rustup" \
+	--ro-bind-try "$home/.ssh/sermuns-agent" "$home/.ssh/id_ed25519" \
+	--ro-bind-try "$home/.ssh/sermuns-agent.pub" "$home/.ssh/id_ed25519.pub" \
+	--ro-bind-try "$home/.ssh/config" "$home/.ssh/config" \
+	--ro-bind-try "$home/.ssh/config" /etc/ssh/ssh_config \
 	--ro-bind "$home/R" "$home/R" \
 	--unshare-pid \
 	--die-with-parent \
