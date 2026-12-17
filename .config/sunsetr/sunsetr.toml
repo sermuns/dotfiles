@@ -1,8 +1,8 @@
-smoothing = false
+smoothing = true
 
-night_temp = 3000
+night_temp = 2500
 day_temp = 6500
-night_gamma = 85
+night_gamma = 90
 day_gamma = 100
 
 static_temp = 6500
