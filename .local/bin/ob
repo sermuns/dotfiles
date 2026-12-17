@@ -63,6 +63,7 @@ exec systemd-run --user --scope --collect -p MemoryMax=12G -- \
 	--ro-bind-try "$home/.config/kache" "$home/.config/kache" \
 	--bind-try "$home/.cache/kache" "$home/.cache/kache" \
 	--ro-bind-try "$home/.local/lib/kache" "$home/.local/lib/kache" \
+	--ro-bind-try "$home/.local/bin" "$home/.local/bin" \
 	--ro-bind-try /nix /nix \
 	--ro-bind-try "$home/.nix-profile" "$home/.nix-profile" \
 	--bind-try "$home/.local/state/nix" "$home/.local/state/nix" \
@@ -82,7 +83,7 @@ exec systemd-run --user --scope --collect -p MemoryMax=12G -- \
 	--chdir "$workspace" \
 	--clearenv \
 	--setenv HOME "$home" \
-	--setenv PATH "$home/.cargo/bin:/usr/local/bin:/usr/bin:/bin" \
+	--setenv PATH "$home/.cargo/bin:$home/.local/bin:/usr/local/bin:/usr/bin:/bin" \
 	--setenv TMPDIR /tmp \
 	--setenv XDG_RUNTIME_DIR "/run/user/$(id -u)" \
 	--setenv DBUS_SESSION_BUS_ADDRESS "unix:path=/run/user/$(id -u)/bus" \
