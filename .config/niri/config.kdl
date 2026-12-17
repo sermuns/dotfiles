@@ -484,7 +484,17 @@ environment {
     GDK_BACKEND "wayland,x11"
     QT_QPA_PLATFORM "wayland"
     _JAVA_AWT_WM_NONREPARENTING "1"
+
+    // iGPU forcing disabled - use the RTX 2080 Ti for rendering and encoding
+    // EGL_VENDOR_LIBRARY_FILENAMES "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+    // MESA_VK_DEVICE_SELECT "8086:3e92"
 }
+// iGPU render override disabled - let niri use the GPU driving the display (NVIDIA)
+// debug {
+//     render-drm-device "/dev/dri/by-path/pci-0000:00:02.0-render"
+//     //ignore-drm-device "/dev/dri/by-path/pci-0000:01:00.0-render"
+// }
+
 gestures {
     hot-corners {
         off
