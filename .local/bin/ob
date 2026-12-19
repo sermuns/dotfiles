@@ -77,7 +77,7 @@ exec systemd-run --user --scope --collect -p MemoryMax=12G -- \
 	--ro-bind-try "$home/.ssh/sermuns-agent.pub" "$home/.ssh/id_ed25519.pub" \
 	--ro-bind-try "$home/.ssh/config" "$home/.ssh/config" \
 	--ro-bind-try "$home/.ssh/config" /etc/ssh/ssh_config \
-	--ro-bind "$home/R" "$home/R" \
+	--ro-bind-try "$home/R" "$home/R" \
 	--unshare-pid \
 	--die-with-parent \
 	--chdir "$workspace" \
