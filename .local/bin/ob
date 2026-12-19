@@ -36,8 +36,8 @@ for arg; do
 	esac
 done
 
-exec systemd-run --user --scope --collect -p MemoryMax=12G -- \
-	bwrap \
+#exec systemd-run --user --scope --collect -p MemoryMax=12G -- \
+exec	bwrap \
 	--ro-bind /usr /usr \
 	--ro-bind-try /bin /bin \
 	--ro-bind-try /sbin /sbin \
